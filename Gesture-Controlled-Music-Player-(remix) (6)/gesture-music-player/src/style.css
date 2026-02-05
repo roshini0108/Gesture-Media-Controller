@@ -1,0 +1,333 @@
+:root {
+  --primary-color: #6200ee;
+  --secondary-color: #03dac5;
+  --dark-color: #121212;
+  --light-color: #f5f5f5;
+  --text-color: #333333;
+  --accent-color: #bb86fc;
+  --progress-color: #03dac5;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  line-height: 1.6;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: var(--light-color);
+  opacity: 0.8;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gesture-guide {
+    grid-column: 1 / -1;
+  }
+}
+
+.player-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.album-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.album-art {
+  width: 250px;
+  height: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.album-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.album-art img:hover {
+  transform: scale(1.05);
+}
+
+.track-info {
+  text-align: center;
+  width: 100%;
+}
+
+.track-info h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--light-color);
+}
+
+.track-info p {
+  font-size: 1rem;
+  color: var(--light-color);
+  opacity: 0.8;
+}
+
+.progress-container {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+#progress {
+  height: 100%;
+  background-color: var(--progress-color);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+.time-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--light-color);
+  opacity: 0.7;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  color: var(--light-color);
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.control-btn:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+#play-btn {
+  font-size: 2.5rem;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 2rem;
+}
+
+.volume-slider {
+  width: 80px;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+#volume-fill {
+  position: absolute;
+  height: 100%;
+  width: 70%;
+  background-color: var(--accent-color);
+  transition: width 0.2s;
+}
+
+.camera-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.camera-view {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 4/3;
+  background-color: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#input-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Mirror the camera */
+}
+
+#output-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(-1); /* Mirror the canvas to match the video */
+  border: 2px solid rgba(66, 135, 245, 0.6);
+  z-index: 2;
+}
+
+.status {
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 0.8rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+#gesture-status {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-top: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+.gesture-detected {
+  animation: pulse 1s infinite;
+  color: var(--secondary-color);
+  background-color: rgba(66, 135, 245, 0.85) !important;
+  opacity: 1 !important;
+  transform: scale(1.05) !important;
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(66, 135, 245, 0.5);
+}
+
+.gesture-guide {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.gesture-guide h3 {
+  font-size: 1.3rem;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.gestures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.gesture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 140px;
+  transition: all 0.3s ease;
+}
+
+.gesture-active {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(66, 135, 245, 0.7);
+  background-color: rgba(66, 135, 245, 0.2);
+}
+
+.gesture-icon {
+  font-size: 2.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.gesture p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--light-color);
+}
+
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--light-color);
+  opacity: 0.6;
+}
+
+/* Animation for gesture detection */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}

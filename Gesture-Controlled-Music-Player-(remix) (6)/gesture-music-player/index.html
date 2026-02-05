@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture-Controlled Music Player</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Gesture Music Player</h1>
+            <p>Control your music with hand gestures</p>
+        </header>
+
+        <main>
+            <div class="player-container">
+                <div class="album-info">
+                    <div class="album-art">
+                        <img id="album-cover" src="/images/1.jpg" alt="Album Cover">
+                    </div>
+                    <div class="track-info">
+                        <h2 id="track-title">Track Title</h2>
+                        <p id="track-artist">Artist</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="progress"></div>
+                        </div>
+                        <div class="time-info">
+                            <span id="current-time">0:00</span>
+                            <span id="total-time">0:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="prev-btn" class="control-btn"><i class="fas fa-step-backward"></i></button>
+                    <button id="play-btn" class="control-btn"><i class="fas fa-play"></i></button>
+                    <button id="next-btn" class="control-btn"><i class="fas fa-step-forward"></i></button>
+                    <div class="volume-control">
+                        <i class="fas fa-volume-down"></i>
+                        <div class="volume-slider">
+                            <div id="volume-fill"></div>
+                        </div>
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="camera-container">
+                <div class="camera-view">
+                    <video id="input-video" autoplay playsinline></video>
+                    <canvas id="output-canvas"></canvas>
+                </div>
+                <div class="status">
+                    <div id="gesture-status">No gesture detected</div>
+                </div>
+            </div>
+
+            <div class="gesture-guide">
+                <h3>Gesture Guide</h3>
+                <div class="gestures">
+                    <div class="gesture">
+                        <div class="gesture-icon">✋</div>
+                        <p>Open Hand (5 Fingers): Play/Pause</p>
+                    </div>
+                    <div class="gesture">
+                        <div class="gesture-icon">👈</div>
+                        <p>Swipe Left: Previous Track</p>
+                    </div>
+                    <div class="gesture">
+                        <div class="gesture-icon">👉</div>
+                        <p>Swipe Right: Next Track</p>
+                    </div>
+                    <div class="gesture">
+                        <div class="gesture-icon">✌️</div>
+                        <p>Two Fingers: Volume Up</p>
+                    </div>
+                    <div class="gesture">
+                        <div class="gesture-icon">☝️</div>
+                        <p>One Finger: Volume Down</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 Gesture Music Player | Use hand gestures to control your music</p>
+        </footer>
+    </div>
+
+    <audio id="audio-player"></audio>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
