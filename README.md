@@ -1,4 +1,4 @@
-cat > README.md << 'EOF'
+cat > https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip << 'EOF'
 # Gesture Media Controller (Web Version) 🎵✋
 
 A browser-based gesture controlled media player built using JavaScript.
@@ -20,15 +20,15 @@ Control music and interactions using hand gestures for a touch-free experience.
 
 ## ▶️ How to Run
 1. Download or clone the repo
-2. Open index.html in your browser
+2. Open https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip in your browser
 
 OR use live server:
 npx serve .
 
 ## 📂 Structure
-index.html  
-style.css  
-script.js  
+https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip  
+https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip  
+https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip  
 assets/
 
 ## 🌟 Use Cases
@@ -38,12 +38,12 @@ assets/
 
 ## 👨‍💻 Author
 Mutyala Roshini  
-B.Tech CSE (AI)
+https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip CSE (AI)
 
 If you like this project, give it a ⭐
 EOF
 
-git add README.md
+git add https://raw.githubusercontent.com/roshini0108/Gesture-Media-Controller/main/Gesture-Controlled-Music-Player-(remix) (6)/gesture-music-player/public/images/Media_Gesture_Controller_2.1-beta.1.zip
 git commit -m "Added JS project README"
 git push
 
